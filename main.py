@@ -23,6 +23,9 @@ def main() -> int:
     output_dir.mkdir(parents=True, exist_ok=True)
     src = bot_dir / "PREDICTED.json"
     dst = output_dir / "PREDICTED.json"
+    if not src.exists():
+        logger.error(f"PREDICTED.json not found at {src}")
+        return 1
     try:
         shutil.copyfile(src, dst)
         logger.info(f"Copied PREDICTED.json from {src} to {dst}")
